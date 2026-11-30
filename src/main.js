@@ -11,6 +11,7 @@ const { getOrCreateCert } = require("./tls");
 const printer = require("./printer");
 const poleDisplay = require("./poleDisplay");
 const balanza = require("./balanza");
+const datafono = require("./datafono");
 const { mostrarVentanaEstado } = require("./ventanaEstado");
 
 // Un solo proceso a la vez -- si alguien abre el agente dos veces (ej. quedó uno corriendo de
@@ -205,6 +206,23 @@ function manejarMensaje(ws, data) {
     balanza
       .leerPeso(mensaje.config)
       .then((lectura) => ws.send(JSON.stringify({ success: true, ...lectura })))
+      .catch((error) => ws.send(JSON.stringify({ success: false, error: error.message })));
+    return;
+  }
+
+  // Datáfono (Verifone u otro) en modo caja integrada -- ver datafono.js.
+  if (mensaje.action === "datafonoProbar") {
+    datafono
+      .probarConexion(mensaje.config)
+      .then((r) => ws.send(JSON.stringify({ success: true, ...r })))
+      .catch((error) => ws.send(JSON.stringify({ success: false, error: error.message })));
+    return;
+  }
+
+  if (mensaje.action === "datafonoCobrar") {
+    datafono
+      .cobrar(mensaje.config, mensaje.venta)
+      .then((r) => ws.send(JSON.stringify({ success: true, ...r })))
       .catch((error) => ws.send(JSON.stringify({ success: false, error: error.message })));
     return;
   }

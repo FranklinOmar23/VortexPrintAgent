@@ -1,7 +1,7 @@
 {
   "name": "vortex-print-agent",
   "productName": "Vortex Print Agent",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "description": "Agente local de impresión para el POS Vortex -- reemplaza a QZ Tray. Corre en la bandeja del sistema, recibe tickets por WebSocket y los imprime directo (sin diálogo) en la impresora que elijas.",
   "main": "src/main.js",
   "private": true,
@@ -9,7 +9,7 @@
     "start": "electron .",
     "build": "electron-builder",
     "build:win": "electron-builder --win nsis",
-    "test": "node --test test/balanzaParser.test.js test/impresorasMac.test.js",
+    "test": "node --test test/balanzaParser.test.js test/impresorasMac.test.js test/datafono.test.js",
     "build:mac": "electron-builder --mac dmg"
   },
   "dependencies": {
